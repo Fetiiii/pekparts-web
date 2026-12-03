@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { aramaAnahtari } from "@/content.config";
 import { slugla } from "./slug";
 import { sanityYapili, sanityUrunler } from "./sanity";
+import { parcaAdiCevir, kategoriAdiCevir } from "@/i18n/parcaAdlari";
 import type { Dil } from "@/i18n/ui";
 import type { Cevrilebilir, Motor, ZenginUrun } from "./tipler";
 
@@ -58,6 +59,11 @@ async function _yukle(): Promise<ZenginUrun[]> {
   } else {
     // Geliştirme: yerel içerik dosyaları (seed) — yalnızca dev'de serbest.
     liste = await _icerikDosyalari();
+  }
+  // Sanity'de olmayan ar/fr/ru adları çeviri tablosundan (bkz. i18n/parcaAdlari.ts).
+  for (const u of liste) {
+    u.ad = parcaAdiCevir(u.ad);
+    u.kategoriAd = kategoriAdiCevir(u.kategoriSlug, u.kategoriAd);
   }
   benzersizSluglar(liste); // aynı parça no'lu farklı ürünlere benzersiz URL
   return _sirala(liste);
