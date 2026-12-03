@@ -14,9 +14,9 @@ export default defineConfig({
   trailingSlash: "always",
   i18n: {
     // Varsayılan dil İngilizce (iş kararı). Yol segmentleri değişmez (urun/marka).
-    // ar/ru şimdilik ASKIDA — yalnızca yayındaki diller (bkz. ui.ts aktifDiller).
+    // Yalnızca yayındaki diller (bkz. ui.ts aktifDiller).
     defaultLocale: "en",
-    locales: ["en", "tr"],
+    locales: ["en", "tr", "ar", "fr", "ru"],
     routing: {
       prefixDefaultLocale: true,
       redirectToDefaultLocale: false,
@@ -31,7 +31,7 @@ export default defineConfig({
     sitemap({
       i18n: {
         defaultLocale: "en",
-        locales: { en: "en", tr: "tr" },
+        locales: { en: "en", tr: "tr", ar: "ar", fr: "fr", ru: "ru" },
       },
       // Hata sayfaları (404/410), arama sayfası ve eski spam URL'leri sitemap'te olmaz.
       filter: (sayfa) => !/\/(404|410|ara)\/?$/.test(sayfa),

@@ -16,6 +16,7 @@ const cevrilebilir = <T extends z.ZodType>(sema: T) =>
     tr: sema,
     en: sema.optional(),
     ar: sema.optional(),
+    fr: sema.optional(),
     ru: sema.optional(),
   });
 

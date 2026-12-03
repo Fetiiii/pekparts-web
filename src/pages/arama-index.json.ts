@@ -17,7 +17,7 @@ export const GET: APIRoute = async () => {
 
     // Metin anahtarları: dört dildeki ad + motor adları, normalize.
     const metin = new Set<string>();
-    for (const s of [u.ad.tr, u.ad.en, u.ad.ar, u.ad.ru, ...u.motorlar.map((m) => m.ad)]) {
+    for (const s of [u.ad.tr, u.ad.en, u.ad.ar, u.ad.fr, u.ad.ru, ...u.motorlar.map((m) => m.ad)]) {
       const n = aramaAnahtari(s ?? "");
       if (n) metin.add(n);
     }

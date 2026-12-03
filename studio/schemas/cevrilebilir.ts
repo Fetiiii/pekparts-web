@@ -1,7 +1,7 @@
 import { defineType, defineField } from "sanity";
 
 // Çevrilebilir metin — content.config.ts'teki cevrilebilir() ile aynı şekil:
-// { tr (zorunlu), en?, ar?, ru? }. Panelde katlanabilir tek blok; ürünü dört
+// { tr (zorunlu), en?, ar?, fr?, ru? }. Panelde katlanabilir tek blok; ürünü beş
 // kez girme derdi yok. `zorunlu` parametresi tr alanını zorunlu yapar.
 export const cevrilebilirTipi = (ad: string, tr_zorunlu = false) =>
   defineType({
@@ -18,6 +18,7 @@ export const cevrilebilirTipi = (ad: string, tr_zorunlu = false) =>
       }),
       defineField({ name: "en", title: "İngilizce", type: "string" }),
       defineField({ name: "ar", title: "Arapça", type: "string" }),
+      defineField({ name: "fr", title: "Fransızca", type: "string" }),
       defineField({ name: "ru", title: "Rusça", type: "string" }),
     ],
   });
@@ -33,6 +34,7 @@ export const cevrilebilirMetinTipi = (ad: string) =>
       defineField({ name: "tr", title: "Türkçe", type: "text", rows: 3 }),
       defineField({ name: "en", title: "İngilizce", type: "text", rows: 3 }),
       defineField({ name: "ar", title: "Arapça", type: "text", rows: 3 }),
+      defineField({ name: "fr", title: "Fransızca", type: "text", rows: 3 }),
       defineField({ name: "ru", title: "Rusça", type: "text", rows: 3 }),
     ],
   });

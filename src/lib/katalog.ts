@@ -18,7 +18,7 @@ export function yerelDeger(alan: Cevrilebilir | undefined, dil: Dil): string {
 
 // Gerçek marka olmayan özel değerler dile göre gösterilir (ör. "ithal").
 const OZEL_MARKA_ADLARI: Record<string, Partial<Record<Dil, string>>> = {
-  ithal: { tr: "İthal", en: "Imported", ar: "مستورد", ru: "Импортный" },
+  ithal: { tr: "İthal", en: "Imported", ar: "مستورد", fr: "Importé", ru: "Импортный" },
 };
 
 /** Marka adını dile göre verir. Gerçek markalar aynen; "ithal" gibi özel

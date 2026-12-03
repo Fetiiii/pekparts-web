@@ -5,6 +5,7 @@ export interface Cevrilebilir {
   tr: string;
   en?: string;
   ar?: string;
+  fr?: string;
   ru?: string;
 }
 
